@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚔️ SYSTEM HUNTER — ERMAN</title>
+<style>
+:root {
+  --bg: #08080f;
+  --bg2: #0d0d1a;
+  --card: #111120;
+  --card2: #16162a;
+  --purple: #7c3aed;
+  --blue: #3b82f6;
+  --gold: #f59e0b;
+  --red: #ef4444;
+  --green: #10b981;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --muted: #475569;
+  --border: #1e1e3a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;
+  background-image:radial-gradient(ellipse at 15% 15%,rgba(124,58,237,.06) 0,transparent 55%),radial-gradient(ellipse at 85% 85%,rgba(59,130,246,.05) 0,transparent 55%);}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 40px;}
+
+/* HERO */
+.hero{text-align:center;padding:28px 0 18px;border-bottom:1px solid var(--border);margin-bottom:20px;}
+.hero h1{font-size:26px;font-weight:900;background:linear-gradient(135deg,#7c3aed,#3b82f6,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:3px;}
+.hero .sub{font-size:12px;color:var(--text2);font-style:italic;margin-top:5px;}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px;}
+.card-title{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+
+/* PROFILE */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.sbox{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;}
+.sbox .lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.sbox .val{font-size:20px;font-weight:800;color:var(--gold);}
+.sbox .val.rank{font-size:15px;color:var(--purple);line-height:1.3;}
+.streak-wrap{text-align:center;margin:4px 0 14px;}
+.streak-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.streak-ctrl{display:flex;align-items:center;justify-content:center;gap:14px;}
+.sbtn{background:var(--bg2);border:1px solid var(--border);color:var(--text);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.sbtn:hover{border-color:var(--purple);}
+.snum{font-size:36px;font-weight:900;color:var(--gold);text-shadow:0 0 18px rgba(245,158,11,.4);min-width:70px;text-align:center;}
+.streak-sub{font-size:10px;color:var(--muted);margin-top:3px;}
+.xpbar-wrap{margin-top:10px;}
+.xpbar-top{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:5px;}
+.xpbar{height:7px;background:var(--bg2);border-radius:4px;overflow:hidden;border:1px solid var(--border);}
+.xpbar-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#3b82f6);border-radius:4px;transition:width .5s ease;box-shadow:0 0 6px rgba(124,58,237,.5);}
+
+/* SECTION LABEL */
+.sec-lbl{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:18px 0 8px;display:flex;align-items:center;gap:10px;}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* MIT */
+.mit-card{background:var(--card);border:1px solid rgba(124,58,237,.25);border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 0 20px rgba(124,58,237,.08);}
+.rule-banner{font-size:11px;color:var(--red);padding:7px 11px;background:rgba(239,68,68,.07);border-radius:6px;border-left:2px solid var(--red);margin-bottom:14px;}
+.quest{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;}
+.quest.boss{border-left:3px solid var(--red);}
+.quest.main{border-left:3px solid var(--purple);}
+.quest.sec{border-left:3px solid var(--blue);}
+.qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.qtitle{font-weight:700;font-size:12px;letter-spacing:.3px;}
+.qxp{font-size:10px;color:var(--gold);background:rgba(245,158,11,.1);padding:3px 8px;border-radius:10px;}
+.sub-t{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:12px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--border);}
+
+/* CHECKBOXES */
+.ci{display:flex;align-items:flex-start;gap:9px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.025);cursor:pointer;transition:.15s;}
+.ci:last-child{border-bottom:none;}
+.ci:hover{padding-left:3px;}
+.ci input[type=checkbox]{width:15px;height:15px;accent-color:var(--purple);cursor:pointer;flex-shrink:0;margin-top:2px;}
+.ci label{font-size:12px;color:var(--text2);cursor:pointer;line-height:1.4;}
+.ci input:checked+label{text-decoration:line-through;color:var(--muted);}
+
+/* PROGRESS RING */
+.prog-wrap{display:flex;align-items:center;gap:18px;padding:10px 0;}
+.prog-ring{position:relative;width:76px;height:76px;flex-shrink:0;}
+.prog-ring svg{transform:rotate(-90deg);}
+.prog-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--purple);}
+.prog-info .pi-lbl{font-size:10px;color:var(--muted);}
+.prog-info .pi-val{font-size:18px;font-weight:700;}
+.prog-info .pi-xp{font-size:10px;color:var(--text2);margin-top:3px;}
+
+/* HABIT TABLE */
+.htable{width:100%;border-collapse:collapse;font-size:11px;overflow-x:auto;}
+.htable th{background:var(--bg2);padding:7px 10px;text-align:center;color:var(--muted);font-weight:600;border:1px solid var(--border);}
+.htable th:first-child{text-align:left;}
+.htable td{border:1px solid var(--border);padding:5px 9px;text-align:center;}
+.htable td:first-child{text-align:left;color:var(--text2);white-space:nowrap;padding:7px 10px;}
+.htable tr:nth-child(even) td{background:rgba(255,255,255,.01);}
+.htable input[type=checkbox]{accent-color:var(--purple);width:13px;height:13px;cursor:pointer;}
+
+/* COLLAPSIBLE */
+.coll{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+.coll-head{padding:14px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;transition:.2s;}
+.coll-head:hover{background:var(--card2);}
+.coll-head h3{font-size:12px;font-weight:700;letter-spacing:.5px;display:flex;align-items:center;gap:8px;}
+.chevron{color:var(--muted);transition:transform .3s;font-size:14px;}
+.coll.open .chevron{transform:rotate(180deg);}
+.coll-body{display:none;padding:0 18px 18px;}
+.coll.open .coll-body{display:block;}
+
+/* TABS */
+.tabs{display:flex;gap:7px;margin-bottom:14px;}
+.tbtn{padding:5px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--muted);font-size:11px;cursor:pointer;transition:.2s;}
+.tbtn.active{background:var(--purple);border-color:var(--purple);color:#fff;}
+.tpanel{display:none;}
+.tpanel.active{display:block;}
+
+/* RANK TABLE */
+.rtable{width:100%;border-collapse:collapse;font-size:12px;}
+.rtable tr{border-bottom:1px solid var(--border);}
+.rtable td{padding:8px 9px;}
+.rtable td:last-child{text-align:center;}
+.locked{color:var(--muted);}
+.cur-rank{color:var(--gold);font-weight:700;}
+
+/* RECHUTE */
+.proto-step{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+.step-n{width:24px;height:24px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.step-t{font-size:12px;color:var(--text2);line-height:1.4;}
+.rlog{width:100%;border-collapse:collapse;font-size:11px;margin-top:10px;}
+.rlog th{background:var(--bg2);padding:7px 8px;text-align:left;color:var(--muted);border:1px solid var(--border);}
+.rlog td{border:1px solid var(--border);padding:5px 8px;}
+.rlog td input{background:transparent;border:none;color:var(--text);width:100%;font-size:11px;outline:none;}
+
+/* JOJO */
+.jgrid{display:grid;grid-template-columns:1fr;gap:20px;}
+.jcard{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;}
+.jimg{width:100%;height:350px;background:linear-gradient(135deg,#12122a,#08081a);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;margin-bottom:12px;border:1px dashed var(--border);cursor:pointer;flex-direction:column;gap:8px;overflow:hidden;}
+.jimg:hover{border-color:var(--purple);color:var(--purple);}
+.jimg img{width:100%;height:100%;object-fit:cover;border-radius:7px;}
+.jname{font-weight:900;font-size:16px;color:var(--gold);letter-spacing:1px;}
+.jquote{font-size:12px;color:var(--muted);font-style:italic;margin-top:5px;line-height:1.4;}
+.motiv-banner{background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(59,130,246,.08));border:1px solid rgba(124,58,237,.25);border-radius:8px;padding:11px 15px;text-align:center;font-style:italic;color:var(--text2);font-size:12px;margin-bottom:16px;}
+
+/* EISENHOWER */
+.eisen{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.quad{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:11px;}
+.quad .qt{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
+.q1 .qt{color:var(--red)}.q2 .qt{color:var(--purple)}.q3 .qt{color:var(--blue)}.q4 .qt{color:var(--muted)}
+
+/* RULES */
+.rule{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.025);font-size:12px;color:var(--text2);}
+.rule-ico{font-size:14px;flex-shrink:0;}
+
+/* BUTTONS */
+.btn{padding:7px 14px;border-radius:8px;border:none;cursor:pointer;font-size:11px;font-weight:600;transition:.2s;}
+.btn-danger{background:rgba(239,68,68,.12);border:1px solid var(--red);color:var(--red);}
+.btn-danger:hover{background:rgba(239,68,68,.22);}
+
+/* TEXTAREA */
+.narea{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:10px;color:var(--text);font-size:12px;resize:vertical;min-height:70px;outline:none;font-family:inherit;margin-top:7px;}
+.narea:focus{border-color:var(--purple);}
+.narea::placeholder{color:var(--muted);}
+
+/* TOAST */
+.toast{position:fixed;bottom:18px;right:18px;background:var(--purple);color:#fff;padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600;opacity:0;transition:opacity .3s;z-index:999;pointer-events:none;}
+.toast.show{opacity:1;}
+
+/* FOOD GRID */
+.food-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+/* WEEKLY */
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1>⚔️ SYSTEM HUNTER</h1>
+  <div class="sub" id="heroDate">"I alone level up."</div>
+</div>
+
+<div class="card">
+  <div class="card-title">🎮 Profil Hunter</div>
+  <div class="pgrid">
+    <div class="sbox">
+      <div class="lbl">Rang actuel</div>
+      <div class="val rank" id="currentRank">💀 E-Rank</div>
+      <div style="font-size:18px; margin-top:5px; color:var(--gold); letter-spacing: 2px;" id="rankStars">☆☆☆☆☆</div>
+      <div style="font-size:9px; color:var(--muted); margin-top:4px;" id="starProgress">0 / 300 XP (Prochaine ⭐)</div>
+    </div>
+    <div class="sbox">
+      <div class="lbl">XP Gagné aujourd'hui</div>
+      <div class="val" id="currentXP">0</div>
+      <div style="font-size:10px; color:var(--text2); margin-top:8px;">Total Rang : <span id="totalRankXPDisplay" style="font-weight:bold">0</span> XP</div>
+    </div>
+  </div>
+  <div class="streak-wrap">
+    <div class="streak-lbl">🔥 Streak No-Fap (Définit le Rang)</div>
+    <div class="streak-ctrl">
+      <button class="sbtn" onclick="changeStreak(-1)">−</button>
+      <div class="snum" id="streakNum">0</div>
+      <button class="sbtn" onclick="changeStreak(1)">+</button>
+    </div>
+    <div class="streak-sub"><span id="streakDays">0</span> / 28 jours objectif</div>
+  </div>
+  
+  <div style="text-align:center; margin-top:18px;">
+    <button class="btn" style="background:rgba(124,58,237,0.15); border:1px solid var(--purple); color:var(--text); padding:10px 16px; font-size:11px; width:100%; border-radius:8px; font-weight:700; letter-spacing:1px; cursor:pointer;" onclick="newDay()">⚔️ COMMENCER UNE NOUVELLE JOURNÉE</button>
+  </div>
+</div>
+
+<div class="coll" id="c_rang">
+  <div class="coll-head" onclick="tog('c_rang')">
+    <h3>🏆 Système de Rang</h3><span class="chevron">▼</span>
+  </div>
+  <div class="coll-body">
+    <table class="rtable">
+      <tr><td>💀 <b>E-Rank</b></td><td>0–6 jours</td><td class="cur-rank" id="rank_e">◄ ACTUEL</td></tr>
+      <tr><td>🔵 <b>D-Rank</b></td><td>7 jours</td><td class="locked" id="rank_d">🔒</td></tr>
+      <tr><td>🟢 <b>C-Rank</b></td><td>14 jours</td><td class="locked" id="rank_c">🔒</td></tr>
+      <tr><td>🟡 <b>B-Rank</b></td><td>21 jours</td><td class="locked" id="rank_b">🔒</td></tr>
+      <tr><td>🟠 <b>A-Rank</b></td><td>28 jours</td><td class="locked" id="rank_a">🔒</td></tr>
+      <tr><td>🔴 <b>S-Rank</b></td><td>60 jours</td><td class="locked" id="rank_s">🔒</td></tr>
+      <tr><td>⭐ <b>NATIONAL</b></td><td>90 jours</td><td class="locked" id="rank_n">🔒</td></tr>
+    </table>
+    <div style="font-size:10px;color:var(--muted);margin-top:10px;padding:8px;background:var(--bg2);border-radius:6px;">
+      ⚡ Habitude cochée <b style="color:var(--gold)">+5 XP</b> · MIT complété <b style="color:var(--gold)">+15 XP</b> · Journée 100% <b style="color:var(--gold)">+30 BONUS</b><br>
+      🌟 <b>1 Étoile = 300 XP accumulés.</b> Les étoiles reset à chaque passage de rang supérieur.
+    </div>
+  </div>
+</div>
+
+<div class="sec-lbl">🎯 Quêtes du jour</div>
+<div class="mit-card">
+  <div class="card-title">⚔️ MIT — Les 3 Quêtes Principales</div>
+  <div class="rule-banner">⚠️ RÈGLE ABSOLUE — Aucun réseau avant d'avoir fini le BOSS RAID</div>
+
+  <div class="xpbar-wrap" style="margin-bottom:15px;">
+    <div class="xpbar-top"><span>⚡ XP Quotidien (avant sauvegarde)</span><span id="xpLabel">0 / 210 XP</span></div>
+    <div class="xpbar"><div class="xpbar-fill" id="xpFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="quest boss">
+    <div class="qhead">
+      <span class="qtitle">💀 BOSS RAID — La plus dure / importante</span>
+      <span class="qxp">+15 XP</span>
+    </div>
+    <div class="ci"><input type="checkbox" id="b1" onchange="calc()"><label for="b1">📐 Maths — finir exo cours + faire 3 exos</label></div>
+    <div class="ci"><input type="checkbox" id="b2" onchange="calc()"><label for="b2">💻 Info — TD4 + avancer TD3</label></div>
+    <div class="ci"><input type="checkbox" id="b3" onchange="calc()"><label for="b3">🛍️ Mettre clé USB à vendre sur Vinted</label></div>
+    <div class="ci"><input type="checkbox" id="b4" onchange="calc()"><label for="b4">📝 Contre-rendu ce weekend (Mme Roux)</label></div>
+  </div>
+
+  <div class="quest main">
+    <div class="qhead">
+      <span class="qtitle">⚔️ QUÊTE PRINCIPALE — Langue</span>
+      <span class="qxp">+15 XP</span>
+    </div>
+    <div class="ci"><input type="checkbox" id="m1" onchange="calc()"><label for="m1">🇰🇷 Coréen 20 min — 5min Gemini · 3min Little Lessons · 2min appli · 5min insta coréen · 5min musique</label></div>
+    <div class="ci"><input type="checkbox" id="m2" onchange="calc()"><label for="m2">🇬🇧 Anglais 10 min — talk avec Gemini</label></div>
+    <div class="ci"><input type="checkbox" id="m3" onchange="calc()"><label for="m3">🃏 Réviser vocabulaire Anki</label></div>
+  </div>
+
+  <div class="quest sec">
+    <div class="qhead">
+      <span class="qtitle">🛡️ QUÊTE SECONDAIRE — IQ · Échecs · Physique</span>
+      <span class="qxp">+15 XP</span>
+    </div>
+    <div class="sub-t">🧠 IQ Routine</div>
+    <div class="ci"><input type="checkbox" id="s1" onchange="calc()"><label for="s1">🎯 Dual n-back 15 min + mémoire courte + Stroop / attention</label></div>
+    <div class="ci"><input type="checkbox" id="s2" onchange="calc()"><label for="s2">🤖 Gemini tech · appli énigme · fiche light</label></div>
+    <div class="sub-t">♟️ Échecs</div>
+    <div class="ci"><input type="checkbox" id="s3" onchange="calc()"><label for="s3">♟️ Problèmes d'échecs + blitz 20 min</label></div>
+    <div class="sub-t">💪 Routine Physique</div>
+    <div class="ci"><input type="checkbox" id="s4" onchange="calc()"><label for="s4">🦒 Neck curl 1j/2 · cut eyes · chin tucks 30x · mewing fort</label></div>
+    <div class="ci"><input type="checkbox" id="s5" onchange="calc()"><label for="s5">🧘 Étirements · grand écart ⚠️ · gainage · abdos · cou rentré</label></div>
+    <div class="ci"><input type="checkbox" id="s6" onchange="calc()"><label for="s6">💆 Massaï · Gua sha · debloat</label></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📊 Tracker Journalier</div>
+  <div class="prog-wrap">
+    <div class="prog-ring">
+      <svg width="76" height="76" viewBox="0 0 76 76">
+        <circle cx="38" cy="38" r="30" fill="none" stroke="#1e1e3a" stroke-width="8"/>
+        <circle cx="38" cy="38" r="30" fill="none" stroke="#7c3aed" stroke-width="8"
+          stroke-dasharray="188.5" id="progCircle" stroke-dashoffset="188.5"
+          stroke-linecap="round" style="transition:stroke-dashoffset .5s ease;"/>
+      </svg>
+      <div class="prog-pct" id="pctText">0%</div>
+    </div>
+    <div class="prog-info">
+      <div class="pi-lbl">Habitudes complétées (aujourd'hui)</div>
+      <div class="pi-val"><span id="habCount">0</span> / 14</div>
+    </div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="htable">
+      <thead><tr><th>Habitude</th><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr></thead>
+      <tbody id="habBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="sec-lbl">🌅 Routines</div>
+
+<div class="coll" id="c_matin">
+  <div class="coll-head" onclick="tog('c_matin')">
+    <h3>🌅 Routine Matin</h3><span class="chevron">▼</span>
+  </div>
+  <div class="coll-body">
+    <div class="tabs">
+      <button class="tbtn active" onclick="switchTab('matin','sem',this)">📅 Semaine (8h)</button>
+      <button class="tbtn" onclick="switchTab('matin','wk',this)">🛌 Weekend (9h30–10h30)</button>
+    </div>
+    <div class="tpanel active" id="matin-sem">
+      <div class="ci"><input type="checkbox"><label>💧 500ml eau au réveil (avant tout)</label></div>
+      <div class="ci"><input type="checkbox"><label>🧴 Skincare — Cerve gel → Anua 77% → Niacinamide (éviter zone rouge) → Diadermine lift léger → SPF</label></div>
+      <div class="ci"><input type="checkbox"><label>💪 Lookmaxing — Chin tucks 30x · Neck curl 2×12 · Mewing · Posture · Scotch bouche</label></div>
+      <div class="ci"><input type="checkbox"><label>🧠 Dual n-back 15 min</label></div>
+      <div class="ci"><input type="checkbox"><label>📖 Lire fiche anti-rechute (ancrage mental obligatoire)</label></div>
+      <div class="ci"><input type="checkbox"><label>📵 Mode avion jusqu'à fin du BOSS RAID</label></div>
+    </div>
+    <div class="tpanel" id="matin-wk">
+      <div class="ci"><input type="checkbox"><label>💧 500ml eau au réveil</label></div>
+      <div class="ci"><input type="checkbox"><label>🧴 Skincare matin (même protocole)</label></div>
+      <div class="ci"><input type="checkbox"><label>💪 Lookmaxing complet + marteau · tirer yeux vers le haut · mewing fort</label></div>
+      <div class="ci"><input type="checkbox"><label>🧠 Dual n-back 15 min</label></div>
+      <div class="ci"><input type="checkbox"><label>📖 Lire fiche anti-rechute</label></div>
+      <div class="ci"><input type="checkbox"><label>⏱️ 2 Pomodoros 50/10 min avant tout réseau</label></div>
+    </div>
+  </div>
+</div>
+
+<div class="coll" id="c_soir">
+  <div class="coll-head" onclick="tog('c_soir')">
+    <h3>🌙 Routine Soir</h3><span class="chevron">▼</span>
+  </div>
+  <div class="coll-body">
+    <div class="ci"><input type="checkbox"><label>🧴 Skincare soir — Cerve gel moussant → Anua heartleaf → BHA 2% (2–3×/sem) → Diadermine lift+</label></div>
+    <div class="ci"><input type="checkbox"><label>📖 Relire fiche anti-rechute (OBLIGATOIRE)</label></div>
+    <div class="ci"><input type="checkbox"><label>📝 Bilan 2 min — 1 victoire / 1 chose à améliorer</label></div>
+    <div class="ci"><input type="checkbox"><label>😴 Dodo avant 00h10 MAX</label></div>
+    <div class="ci"><input type="checkbox"><label>📵 Pas de scroll après 22h</label></div>
+    <textarea class="narea" placeholder="📝 Bilan du jour — victoire · à améliorer demain..."></textarea>
+  </div>
+</div>
+
+<div class="coll" id="c_food">
+  <div class="coll-head" onclick="tog('c_food')">
+    <h3>🍽️ Alimentation Hunter</h3><span class="chevron">▼</span>
+  </div>
+  <div class="coll-body">
+    <div class="food-grid">
+      <div>
+        <div class="sub-t">✅ À manger</div>
+        <div class="ci"><input type="checkbox"><label>🥛 Lait cru</label></div>
+        <div class="ci"><input type="checkbox"><label>🥚 Œufs (crus ou 7 min)</label></div>
+        <div class="ci"><input type="checkbox"><label>🧀 Comté</label></div>
+        <div class="ci"><input type="checkbox"><label>🥕 Carottes + gingembre</label></div>
+        <div class="ci"><input type="checkbox"><label>🍊 Orange</label></div>
+        <div class="ci"><input type="checkbox"><label>🍫 Chocolat noir</label></div>
+      </div>
+      <div>
+        <div class="sub-t">💊 Compléments</div>
+        <div class="ci"><input type="checkbox"><label>💊 Créatine</label></div>
+        <div class="ci"><input type="checkbox"><label>🐟 Oméga 3</label></div>
+        <div class="ci"><input type="checkbox"><label>🫀 Collagène</label></div>
+        <div class="ci"><input type="checkbox"><label>👑 Gelée royale</label></div>
+        <div class="ci"><input type="checkbox"><label>⚡ Zinc bisglycinate</label></div>
+        <div class="ci"><input type="checkbox"><label>💧 3L d'eau (pissenlit si dispo)</label></div>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:var(--red);padding:7px 10px;background:rgba(239,68,68,.06);border-radius:6px;">❌ Éviter pain & pâtes — debloat actif</div>
+  </div>
+</div>
+
+<div class="coll" id="c_eisen">
+  <div class="coll-head" onclick="tog('c_eisen')">
+    <h3>📐 Matrice Eisenhower</h3><span class="chevron">▼</span>
+  </div>
+  <div class="coll-body">
+    <div class="eisen">
+      <div class="quad q1"><div class="qt">🔴 Urgent + Important</div><textarea class="narea" style="min-height:55px" placeholder="TDs, exos maths, contre-rendu..."></textarea></div>
+      <div class="quad q2"><div class="qt">🟣 Important — Planifier</div><textarea class="narea" style="min-height:55px" placeholder="Bourse, IA, langues, Vinted..."></textarea></div>
+      <div class="quad q3"><div class="qt">🔵 Urgent — Déléguer</div><textarea class="narea" style="min-height:55px" placeholder="Vérifs rapides, messages..."></textarea></div>
+      <div class="quad q4"><div class="qt">⬛ Éliminer</div><textarea class="narea" style="min-height:55px" placeholder="Scroll, daydreaming..."></textarea></div>
+    </div>
+  </div>
+</div>
+
+<div class="coll" id="c_dopa">
+  <div class="coll-head" onclick="tog('c_dopa')">
+    <h3>🛡️ Règles Anti-Dopamine</h3><span class="chevron">▼</span>
+  </div>
+  <div class="coll-body">
+    <div class="rule"><span class="rule-ico">📵</span><span>Mode avion jusqu'à fin du BOSS RAID — sans exception</span></div>
+    <div class="rule"><span class="rule-ico">📱</span><span>TikTok uniquement le soir — 20 min MAX</span></div>
+    <div class="rule"><span class="rule-ico">👻</span><span>Éviter Snap femmes — dopamine rapide = rank DOWN automatique</span></div>
+    <div class="rule"><span class="rule-ico">🌙</span><span>Aucun scroll après 22h</span></div>
+    <div class="rule"><span class="rule-ico">🎯</span><span>Si ennui → vidéo YouTube uniquement (pas de réseau social)</span></div>
+    <div class="rule"><span class="rule-ico">⏱️</span><span>Pomodoro 50/10 sur chaque bloc — coupe le daydreaming</span></div>
+    <div class="rule"><span class="rule-ico">✍️</span><span>Si je tourne en rond → écrire la tâche sur papier + commencer 2 min</span></div>
+    <div class="rule" style="border:none"><span class="rule-ico">🏆</span><span>Réseaux = récompense. Jamais point de départ.</span></div>
+  </div>
+</div>
+
+<div class="coll" id="c_rechute">
+  <div class="coll-head" onclick="tog('c_rechute')">
+    <h3>🚨 Protocole Rechute</h3><span class="chevron">▼</span>
+  </div>
+  <div class="coll-body">
+    <div style="font-size:11px;color:var(--red);padding:8px 12px;background:rgba(239,68,68,.07);border-radius:6px;margin-bottom:14px;border-left:2px solid var(--red);">
+      Ce n'est pas une fin. C'est une mission de récupération. Un S-Rank ne s'effondre pas — il se relève et exécute.
+    </div>
+    <div class="proto-step"><div class="step-n">1</div><div class="step-t"><b>Stop — pas de spirale de honte.</b> Note "rechute" dans le journal ci-dessous.</div></div>
+    <div class="proto-step"><div class="step-n">2</div><div class="step-t"><b>Reset le streak</b> dans ton Profil Hunter. Appuie sur "−" jusqu'à 0. Honnêteté = force.</div></div>
+    <div class="proto-step"><div class="step-n">3</div><div class="step-t"><b>20 pompes MAINTENANT.</b> Transforme l'énergie physiquement, tout de suite.</div></div>
+    <div class="proto-step"><div class="step-n">4</div><div class="step-t"><b>Va dans "Motivation JoJo"</b> ci-dessous. Regarde qui tu veux devenir.</div></div>
+    <div class="proto-step"><div class="step-n">5</div><div class="step-t"><b>Identifie le trigger :</b> ennui ? réseau ? nuit tardive ? note-le dans le journal.</div></div>
+    <div class="proto-step" style="border:none"><div class="step-n">6</div><div class="step-t"><b>Si trigger = scroll/réseau →</b> mode avion pour le reste de la journée. Point final.</div></div>
+
+    <div class="sub-t" style="margin-top:14px;">📋 Journal de rechutes</div>
+    <table class="rlog">
+      <thead><tr><th>#</th><th>Date</th><th>Heure</th><th>Trigger identifié</th><th>Jour streak</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><input type="text" placeholder="jj/mm"></td><td><input type="text" placeholder="00h00"></td><td><input type="text" placeholder="ennui / scroll / nuit..."></td><td><input type="text" placeholder="J?"></td></tr>
+        <tr><td>2</td><td><input type="text" placeholder="jj/mm"></td><td><input type="text" placeholder="00h00"></td><td><input type="text" placeholder="ennui / scroll / nuit..."></td><td><input type="text" placeholder="J?"></td></tr>
+        <tr><td>3</td><td><input type="text" placeholder="jj/mm"></td><td><input type="text" placeholder="00h00"></td><td><input type="text" placeholder="ennui / scroll / nuit..."></td><td><input type="text" placeholder="J?"></td></tr>
+      </tbody>
+    </table>
+    <div style="margin:12px 0 0;padding:9px 12px;background:rgba(124,58,237,.07);border-radius:7px;font-size:11px;color:var(--text2);border-left:2px solid var(--purple);">
+      🔁 <b>Protocole 48h post-rechute :</b> Zéro réseaux · Double lookmaxing · Exécution maximale.
+    </div>
+    <div style="margin-top:12px;text-align:center;">
+      <button class="btn btn-danger" onclick="triggerRechute()">🚨 Déclarer une rechute</button>
+    </div>
+  </div>
+</div>
+
+<div class="coll" id="c_jojo">
+  <div class="coll-head" onclick="tog('c_jojo')">
+    <h3>👑 Motivation — Qui tu veux devenir</h3><span class="chevron">▼</span>
+  </div>
+  <div class="coll-body">
+    <div class="motiv-banner">"Regarde ces personnages. Chacun a refusé d'être ordinaire. Tu fais pareil."</div>
+    <div class="jgrid">
+      <div class="jcard">
+        <div class="jimg" onclick="document.getElementById('f_dio').click()">
+          <input type="file" id="f_dio" accept="image/*" style="display:none" onchange="loadImg(this,'d_dio')">
+          <div id="d_dio" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;">
+            <span style="font-size:36px;">🧛</span><span style="font-size:14px">Ajouter Dio</span>
+          </div>
+        </div>
+        <div class="jname">DIO BRANDO</div>
+        <div class="jquote">"Je refuse d'être ordinaire."</div>
+      </div>
+      <div class="jcard">
+        <div class="jimg" onclick="document.getElementById('f_johnny').click()">
+          <input type="file" id="f_johnny" accept="image/*" style="display:none" onchange="loadImg(this,'d_johnny')">
+          <div id="d_johnny" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;">
+            <span style="font-size:36px;">🌀</span><span style="font-size:14px">Ajouter Johnny</span>
+          </div>
+        </div>
+        <div class="jname">JOHNNY JOESTAR</div>
+        <div class="jquote">"Même brisé, il a continué d'avancer."</div>
+      </div>
+      <div class="jcard">
+        <div class="jimg" onclick="document.getElementById('f_giorno').click()">
+          <input type="file" id="f_giorno" accept="image/*" style="display:none" onchange="loadImg(this,'d_giorno')">
+          <div id="d_giorno" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;">
+            <span style="font-size:36px;">✨</span><span style="font-size:14px">Ajouter Giorno</span>
+          </div>
+        </div>
+        <div class="jname">GIORNO GIOVANNA</div>
+        <div class="jquote">"J'ai un rêve. Ce rêve ne mourra jamais."</div>
+      </div>
+      <div class="jcard">
+        <div class="jimg" onclick="document.getElementById('f_custom').click()">
+          <input type="file" id="f_custom" accept="image/*" style="display:none" onchange="loadImg(this,'d_custom')">
+          <div id="d_custom" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;">
+            <span style="font-size:36px;">⚔️</span><span style="font-size:14px">Ton perso</span>
+          </div>
+        </div>
+        <div class="jname" id="custom_name" onclick="editJojoName(this)" style="cursor:pointer;" title="Clique pour renommer">+ AJOUTER UN PERSO</div>
+        <div class="jquote">Ta citation ici</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="coll" id="c_obj">
+  <div class="coll-head" onclick="tog('c_obj')">
+    <h3>🎯 Objectifs 3 Mois</h3><span class="chevron">▼</span>
+  </div>
+  <div class="coll-body">
+    <div class="ci"><input type="checkbox"><label>💪 Être prêt physiquement pour Royan</label></div>
+    <div class="ci"><input type="checkbox"><label>👑 Devenir un moggeur (lookmax complet)</label></div>
+    <div class="ci"><input type="checkbox"><label>💰 Générer de l'argent (Vinted + IA)</label></div>
+    <div class="ci"><input type="checkbox"><label>🚫 28 jours d'abstinence accomplis</label></div>
+    <div class="ci"><input type="checkbox"><label>🇰🇷 Niveau coréen solide</label></div>
+    <div class="ci"><input type="checkbox"><label>📐 Finir tous les TDs info + maths</label></div>
+    <div class="ci"><input type="checkbox"><label>🥊 Reprendre la box régulièrement</label></div>
+  </div>
+</div>
+
+<div class="coll" id="c_bilan">
+  <div class="coll-head" onclick="tog('c_bilan')">
+    <h3>📅 Bilan Hebdomadaire</h3><span class="chevron">▼</span>
+  </div>
+  <div class="coll-body">
+    <div style="font-size:10px;color:var(--muted);margin-bottom:10px;">À remplir chaque dimanche entre 21h et 22h.</div>
+    <div class="wgrid">
+      <div class="sbox"><div class="lbl">Streak fin de semaine</div><div class="val" id="bilanStreak">0 jours</div></div>
+      <div class="sbox"><div class="lbl">Rang</div><div class="val rank" id="bilanRang" style="font-size:13px">💀 E-Rank</div></div>
+    </div>
+    <textarea class="narea" placeholder="✅ Ce qui s'est bien passé cette semaine..."></textarea>
+    <textarea class="narea" placeholder="❌ Ce qui a foiré..."></textarea>
+    <textarea class="narea" placeholder="🎯 1 ajustement clé pour la semaine prochaine..."></textarea>
+    <textarea class="narea" placeholder="🔥 Mon engagement : Je m'engage à _________________________ cette semaine."></textarea>
+  </div>
+</div>
+
+<div style="text-align:center; padding:30px 0 10px;">
+  <button class="btn btn-danger" style="font-size: 10px; opacity: 0.6; padding: 5px 10px;" onclick="hardReset()">☠️ RESET TOTAL DU SYSTÈME</button>
+</div>
+
+<div style="text-align:center;padding:10px 0 8px;color:var(--muted);font-size:10px;letter-spacing:1px;">
+  ⚔️ SYSTEM HUNTER v1.4 — Stars & True Rank<br>
+  <em style="opacity:.6">"I alone level up."</em>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let streak=0;
+let historicalRankXP = 0; // La banque d'XP du rang en cours
+let lastRankName = '💀 E-Rank'; // Pour détecter quand on change de rang
+let isInitialized = false; // Sécurité au chargement
+
+const habits=[
+  {id:'h0',l:'🚫 No-Fap'},
+  {id:'h1',l:'📵 0 réseau avant MIT 1'},
+  {id:'h2',l:'💧 1,5L d\'eau min'},
+  {id:'h3',l:'🧴 Skincare matin'},
+  {id:'h4',l:'🧴 Skincare soir'},
+  {id:'h5',l:'🧠 Dual n-back'},
+  {id:'h6',l:'🇰🇷 Coréen 10 min'},
+  {id:'h7',l:'🇬🇧 Anglais 10 min'},
+  {id:'h8',l:'♟️ Échecs 20 min'},
+  {id:'h9',l:'💪 Lookmaxing'},
+  {id:'h10',l:'📖 Fiche anti-rechute lue'},
+  {id:'h11',l:'😴 Dodo avant 00h10'},
+  {id:'h12',l:'📱 TikTok soir seulement'},
+  {id:'h13',l:'🎯 MIT Boss Raid fait'},
+];
+const days=['L','M','M','J','V','S','D'];
+
+// Build habit table
+const tbody=document.getElementById('habBody');
+habits.forEach(h=>{
+  const tr=document.createElement('tr');
+  let html=`<td>${h.l}</td>`;
+  days.forEach((_,i)=>{html+=`<td><input type="checkbox" id="${h.id}_${i}" onchange="calc()"></td>`;});
+  tr.innerHTML=html;tbody.appendChild(tr);
+});
+
+function calc(){
+  // MIT XP
+  const mitIds=['b1','b2','b3','b4','m1','m2','m3','s1','s2','s3','s4','s5','s6'];
+  let mitXP=mitIds.filter(id=>{const e=document.getElementById(id);return e&&e.checked;}).length*5;
+  if(['b1','b2','b3','b4'].every(id=>document.getElementById(id)?.checked))mitXP+=15;
+  if(['m1','m2','m3'].every(id=>document.getElementById(id)?.checked))mitXP+=15;
+  if(['s1','s2','s3','s4','s5','s6'].every(id=>document.getElementById(id)?.checked))mitXP+=15;
+
+  // Habit % (today = col 0)
+  let count=0;
+  habits.forEach(h=>{const e=document.getElementById(`${h.id}_0`);if(e&&e.checked)count++;});
+  const pct=Math.round(count/14*100);
+  const habXP=count*5;
+  const bonus=pct===100?30:0;
+  
+  const dailyXP = mitXP + habXP + bonus;
+
+  document.getElementById('pctText').textContent=pct+'%';
+  document.getElementById('habCount').textContent=count;
+  document.getElementById('currentXP').textContent=dailyXP;
+  document.getElementById('xpLabel').textContent=`${dailyXP} / 210 XP MAX`;
+  document.getElementById('xpFill').style.width=Math.min(dailyXP/210*100, 100)+'%';
+
+  // Progress ring
+  const circ=188.5;
+  document.getElementById('progCircle').style.strokeDashoffset=circ-(pct/100)*circ;
+
+  updateRank(dailyXP);
+  if(pct===100)toast('🏆 Journée 100% ! +30 XP BONUS ⚡');
+}
+
+function changeStreak(d){
+  streak=Math.max(0,streak+d);
+  document.getElementById('streakNum').textContent=streak;
+  document.getElementById('streakDays').textContent=streak;
+  document.getElementById('bilanStreak').textContent=streak+' jours';
+  calc(); // Recalcule avec le nouveau streak
+  if(d>0)toast('🔥 +1 jour de streak ! Rank mis à jour.');
+  saveData();
+}
+
+function updateRank(dailyXP){
+  // Le rang dépend SEULEMENT du streak maintenant
+  const ranks=[
+    {id:'rank_n',label:'⭐ NATIONAL',days:90},
+    {id:'rank_s',label:'🔴 S-Rank',days:60},
+    {id:'rank_a',label:'🟠 A-Rank',days:28},
+    {id:'rank_b',label:'🟡 B-Rank',days:21},
+    {id:'rank_c',label:'🟢 C-Rank',days:14},
+    {id:'rank_d',label:'🔵 D-Rank',days:7},
+    {id:'rank_e',label:'💀 E-Rank',days:0},
+  ];
+  
+  let currentRank = '💀 E-Rank';
+  
+  // Nettoyer l'affichage du tableau
+  ['rank_e','rank_d','rank_c','rank_b','rank_a','rank_s','rank_n'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.className='locked';el.textContent='🔒';}
+  });
+
+  // Trouver le rang actuel basé sur le streak
+  for(const r of ranks){
+    if(streak >= r.days){ currentRank = r.label; break; }
+  }
+
+  // Marquer dans le tableau
+  for(const r of ranks){
+    const el=document.getElementById(r.id);
+    if(el){
+      if(r.label===currentRank){el.className='cur-rank';el.textContent='◄ ACTUEL';}
+      else if(streak>=r.days){el.style.color='var(--green)';el.textContent='✅';}
+    }
+  }
+
+  // Si on passe à un nouveau rang (levelup ou rechute)
+  if (isInitialized && currentRank !== lastRankName) {
+      historicalRankXP = 0; // Reset de la banque d'XP
+      lastRankName = currentRank;
+      if(streak > 0) toast(`🏆 LEVEL UP ! Bienvenue au ${currentRank} ! Étoiles réinitialisées.`);
+  } else if (!isInitialized) {
+      lastRankName = currentRank; // Synchro au chargement initial
+  }
+
+  // Calcul du total et des étoiles
+  const totalRankXP = historicalRankXP + dailyXP;
+  const stars = Math.min(5, Math.floor(totalRankXP / 300));
+  const xpForNextStar = 300 - (totalRankXP % 300);
+
+  // Mise à jour de l'UI
+  document.getElementById('currentRank').textContent = currentRank;
+  document.getElementById('bilanRang').textContent = currentRank;
+  document.getElementById('totalRankXPDisplay').textContent = totalRankXP;
+  
+  if (stars === 5) {
+      document.getElementById('rankStars').textContent = "⭐⭐⭐⭐⭐";
+      document.getElementById('starProgress').textContent = "RANG MAXÉ EN ÉTOILES !";
+      document.getElementById('starProgress').style.color = "var(--gold)";
+  } else {
+      document.getElementById('rankStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(5-stars);
+      document.getElementById('starProgress').textContent = `${totalRankXP} XP / Prochaine ⭐ dans ${xpForNextStar} XP`;
+      document.getElementById('starProgress').style.color = "var(--muted)";
+  }
+}
+
+function tog(id){document.getElementById(id).classList.toggle('open');}
+
+function switchTab(group,tab,btn){
+  const p=btn.closest('.coll-body');
+  p.querySelectorAll('.tpanel').forEach(t=>t.classList.remove('active'));
+  p.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));
+  const target=document.getElementById(`${group}-${tab}`);
+  if(target)target.classList.add('active');
+  btn.classList.add('active');
+}
+
+function triggerRechute(){
+  streak=0;
+  historicalRankXP=0;
+  lastRankName='💀 E-Rank';
+  
+  document.getElementById('streakNum').textContent='0';
+  document.getElementById('streakDays').textContent='0';
+  document.getElementById('bilanStreak').textContent='0 jours';
+  calc();
+  
+  document.getElementById('c_jojo').classList.add('open');
+  document.getElementById('c_jojo').scrollIntoView({behavior:'smooth'});
+  toast('💀 Rechute déclarée. Rang et Étoiles perdus. 20 pompes maintenant.');
+  saveData();
+}
+
+function newDay() {
+  if (confirm("⚔️ Commencer une nouvelle journée ? Vos cases seront décochées mais votre XP gagné aujourd'hui sera sauvegardé dans vos étoiles.")) {
+    
+    // 1. Sauvegarder l'XP du jour dans la banque d'historique
+    const dailyXP = parseInt(document.getElementById('currentXP').textContent) || 0;
+    historicalRankXP += dailyXP;
+
+    // 2. Décocher toutes les quêtes MITs
+    const mitIds=['b1','b2','b3','b4','m1','m2','m3','s1','s2','s3','s4','s5','s6'];
+    mitIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.checked = false;
+    });
+
+    // 3. Décocher tout le tableau des habitudes
+    habits.forEach(h => {
+      for(let i = 0; i < 7; i++) {
+        const el = document.getElementById(`${h.id}_${i}`);
+        if (el) el.checked = false;
+      }
+    });
+
+    // 4. Recalculer (ça remet l'XP du jour à 0 et met à jour l'affichage total)
+    calc();
+    saveData();
+    toast("🌅 Grille réinitialisée. XP encaissé pour tes étoiles ! Prêt pour le raid ! ⚔️");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function hardReset() {
+    if(confirm("⚠️ DANGER ! Veux-tu vraiment TOUT effacer ? Rank, streak, images, texte... tout sera perdu définitivement.")) {
+        if(confirm("☠️ DERNIER AVERTISSEMENT. Es-tu sûr ?")) {
+            localStorage.removeItem('hunterData');
+            location.reload();
+        }
+    }
+}
+
+function loadImg(input,displayId){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const d=document.getElementById(displayId);
+    d.innerHTML=`<img src="${e.target.result}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:7px;">`;
+    saveData();
+  };
+  reader.readAsDataURL(file);
+}
+
+function editJojoName(el){
+  const n=prompt('Nom du personnage :',el.textContent);
+  if(n){ el.textContent=n.toUpperCase(); saveData(); }
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// === SYSTÈME DE SAUVEGARDE (LOCALSTORAGE) ===
+
+document.querySelectorAll('input[type="checkbox"], textarea, input[type="text"]').forEach((el, i) => {
+  if (!el.id) el.id = 'auto_save_id_' + i;
+});
+
+function saveData() {
+  if (!isInitialized) return; // Ne pas écraser les données avant de les avoir chargées
+
+  const data = { 
+      streak: streak, 
+      historicalRankXP: historicalRankXP,
+      lastRankName: lastRankName,
+      elems: {}, 
+      images: {}, 
+      jojoNames: {} 
+  };
+
+  document.querySelectorAll('input[type="checkbox"]').forEach(el => data.elems[el.id] = el.checked);
+  document.querySelectorAll('textarea, input[type="text"]').forEach(el => data.elems[el.id] = el.value);
+
+  ['d_dio', 'd_johnny', 'd_giorno', 'd_custom'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el && el.querySelector('img')) {
+      data.images[id] = el.querySelector('img').src;
+    }
+  });
+
+  data.jojoNames['custom_name'] = document.getElementById('custom_name').textContent;
+
+  localStorage.setItem('hunterData', JSON.stringify(data));
+}
+
+function loadData() {
+  const saved = localStorage.getItem('hunterData');
+  if (!saved) return;
+  const data = JSON.parse(saved);
+
+  if (data.streak !== undefined) {
+     streak = data.streak;
+     document.getElementById('streakNum').textContent = streak;
+     document.getElementById('streakDays').textContent = streak;
+     document.getElementById('bilanStreak').textContent = streak + ' jours';
+  }
+  
+  if (data.historicalRankXP !== undefined) historicalRankXP = data.historicalRankXP;
+  if (data.lastRankName) lastRankName = data.lastRankName;
+
+  if (data.elems) {
+    document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+      if (data.elems[el.id] !== undefined) el.checked = data.elems[el.id];
+    });
+    document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+      if (data.elems[el.id] !== undefined) el.value = data.elems[el.id];
+    });
+  }
+
+  if (data.images) {
+     Object.keys(data.images).forEach(id => {
+        const el = document.getElementById(id);
+        if(el && data.images[id]) {
+           el.innerHTML = `<img src="${data.images[id]}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:7px;">`;
+        }
+     });
+  }
+
+  if (data.jojoNames && data.jojoNames['custom_name']) {
+     document.getElementById('custom_name').textContent = data.jojoNames['custom_name'];
+  }
+}
+
+// Date
+const now=new Date();
+const jours=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+const mois=['jan','fév','mar','avr','mai','jun','jul','aoû','sep','oct','nov','déc'];
+document.getElementById('heroDate').textContent=`${jours[now.getDay()]} ${now.getDate()} ${mois[now.getMonth()]} ${now.getFullYear()} — "I alone level up."`;
+
+// Chargement et démarrage
+loadData();
+isInitialized = true; // Autorise la détection de level up et la sauvegarde
+calc();
+
+document.addEventListener('change', saveData);
+document.addEventListener('input', saveData);
+
+</script>
+</body>
+</html>
